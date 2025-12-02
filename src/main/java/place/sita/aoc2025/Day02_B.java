@@ -10,16 +10,18 @@ public class Day02_B {
 
 	public static void main(String[] args) throws IOException {
 		List<String> lines = Files.readAllLines(Path.of("inputs/day02.txt"));
+		System.out.println("Result: " + execute(lines));
+	}
 
+	public static BigDecimal execute(List<String> lines) {
 		record Range(long start, long end, String startString, String endString) {
 
 		}
 
 		BigDecimal sumInvalid = BigDecimal.ZERO;
 
-		List<String> rangesString = List.of(String.join(",", lines).split(","))
-			.stream()
-			.filter(x -> x.length() > 0)
+		List<String> rangesString = java.util.stream.Stream.of(String.join(",", lines).split(","))
+			.filter(x -> !x.isEmpty())
 			.toList();
 		List<Range> ranges = rangesString.stream()
 			.map(rangeString -> {
@@ -38,8 +40,7 @@ public class Day02_B {
 			}
 		}
 
-		System.out.println(sumInvalid);
-
+		return sumInvalid;
 	}
 
 	private static boolean isValidId(String stringId) {

@@ -5,24 +5,24 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-import java.util.stream.Collectors;
+
 
 public class Day02_A {
 
 	public static void main(String[] args) throws IOException {
 		List<String> lines = Files.readAllLines(Path.of("inputs/day02.txt"));
+		System.out.println("Result: " + execute(lines));
+	}
 
+	public static BigDecimal execute(List<String> lines) {
 		record Range(long start, long end, String startString, String endString) {
 
 		}
 
 		BigDecimal sumInvalid = BigDecimal.ZERO;
 
-		List<String> rangesString = List.of(String.join(",", lines).split(","))
-			.stream()
-			.filter(x -> x.length() > 0)
+		List<String> rangesString = java.util.stream.Stream.of(String.join(",", lines).split(","))
+			.filter(x -> !x.isEmpty())
 			.toList();
 		List<Range> ranges = rangesString.stream()
 			.map(rangeString -> {
@@ -41,7 +41,7 @@ public class Day02_A {
 			}
 		}
 
-		System.out.println(sumInvalid);
+		return sumInvalid;
 	}
 
 	private static boolean isValidId(String stringId) {

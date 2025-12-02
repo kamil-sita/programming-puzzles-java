@@ -10,6 +10,11 @@ import java.util.regex.Pattern;
 public class Day01_B {
 
 	public static void main(String[] args) throws IOException {
+		List<String> lines = Files.readAllLines(Path.of("inputs/day01.txt"));
+		System.out.println("Result: " + execute(lines));
+	}
+
+	public static int execute(List<String> lines) {
 		enum LeftRight {
 			L,
 			R,
@@ -17,8 +22,6 @@ public class Day01_B {
 
 		int position = 50;
 		record Rotation(LeftRight leftRight, int distance) {}
-
-		List<String> lines = Files.readAllLines(Path.of("inputs/day01.txt"));
 
 		Pattern pattern = Pattern.compile("(\\w)(\\d+)");
 
@@ -42,7 +45,7 @@ public class Day01_B {
 			}
 		}
 
-		System.out.println(equalZeroTimes);
+		return equalZeroTimes;
 	}
 
 }
